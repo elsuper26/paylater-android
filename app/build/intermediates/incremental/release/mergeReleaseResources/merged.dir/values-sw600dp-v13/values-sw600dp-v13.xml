@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <bool name="return_to_merchant_all_caps">true</bool>
+    <bool name="return_to_merchant_single_line">true</bool>
+    <color name="background_return_to_merchant">#263338</color>
+    <color name="return_to_merchant_text">@android:color/white</color>
+    <dimen name="abc_action_bar_content_inset_material">24dp</dimen>
+    <dimen name="abc_action_bar_content_inset_with_nav">80dp</dimen>
+    <dimen name="abc_action_bar_default_height_material">64dp</dimen>
+    <dimen name="abc_action_bar_default_padding_end_material">8dp</dimen>
+    <dimen name="abc_action_bar_default_padding_start_material">8dp</dimen>
+    <dimen name="abc_config_prefDialogWidth">580dp</dimen>
+    <dimen name="abc_text_size_subtitle_material_toolbar">16dp</dimen>
+    <dimen name="abc_text_size_title_material_toolbar">20dp</dimen>
+    <dimen name="design_navigation_max_width">320dp</dimen>
+    <dimen name="design_snackbar_action_inline_max_width">0dp</dimen>
+    <dimen name="design_snackbar_background_corner_radius">2dp</dimen>
+    <dimen name="design_snackbar_extra_spacing_horizontal">24dp</dimen>
+    <dimen name="design_snackbar_max_width">576dp</dimen>
+    <dimen name="design_snackbar_min_width">320dp</dimen>
+    <dimen name="design_snackbar_padding_vertical_2lines">@dimen/design_snackbar_padding_vertical
+  </dimen>
+    <dimen name="design_tab_scrollable_min_width">160dp</dimen>
+    <dimen name="mtrl_bottomappbar_height">64dp</dimen>
+    <dimen name="mtrl_toolbar_default_height">64dp</dimen>
+    <dimen name="return_to_merchant_icon_margin_left">30dp</dimen>
+    <dimen name="return_to_merchant_instr_text_size">18sp</dimen>
+    <dimen name="return_to_merchant_title_margin_bottom">20dp</dimen>
+    <dimen name="return_to_merchant_title_margin_top">50dp</dimen>
+    <dimen name="return_to_merchant_title_text_size">72sp</dimen>
+    <integer name="design_snackbar_text_max_lines">1</integer>
+    <string name="returnToMerchant">Please return this device to an employee</string>
+    <string name="returnToMerchantFontFamily">sans-serif</string>
+    <string name="returnToMerchantPaymentSuccessful">Thank you for your purchase. Please return this device to an employee</string>
+    <style name="Widget.Design.TabLayout" parent="Base.Widget.Design.TabLayout">
+    <item name="tabGravity">center</item>
+    <item name="tabMode">fixed</item>
+  </style>
+</resources>

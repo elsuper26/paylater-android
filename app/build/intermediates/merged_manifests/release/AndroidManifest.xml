@@ -1,0 +1,59 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+    package="com.mangopay.paylater.invoice"
+    android:versionCode="7"
+    android:versionName="1.6" >
+
+    <uses-sdk
+        android:minSdkVersion="17"
+        android:targetSdkVersion="29" />
+
+    <uses-permission android:name="android.permission.INTERNET" />
+    <uses-permission android:name="com.clover.permission.MERCHANT_R" />
+    <uses-permission android:name="com.clover.permission.ORDERS_R" />
+    <uses-permission android:name="com.clover.permission.ORDERS_W" />
+    <uses-permission android:name="com.clover.permission.CUSTOMERS_R" />
+    <uses-permission android:name="com.clover.permission.CUSTOMERS_W" />
+    <uses-permission android:name="com.clover.permission.PAYMENTS_R" />
+    <uses-permission android:name="com.clover.permission.PAYMENTS_W" />
+    <uses-permission android:name="com.clover.permission.INVENTORY_R" />
+    <uses-permission android:name="com.clover.permission.EMPLOYEES_R" />
+
+    <application
+        android:name="androidx.multidex.MultiDexApplication"
+        android:allowBackup="true"
+        android:appComponentFactory="androidx.core.app.CoreComponentFactory"
+        android:extractNativeLibs="true"
+        android:icon="@mipmap/ic_launcher"
+        android:label="@string/app_name"
+        android:supportsRtl="true"
+        android:theme="@style/Theme.AppCompat.Light.DarkActionBar" >
+        <activity
+            android:name="com.mangopay.paylater.invoice.InvoiceTenderActivity"
+            android:exported="true"
+            android:label="@string/app_name" >
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity>
+        <activity
+            android:name="com.mangopay.paylater.invoice.PayLaterTenderActivity"
+            android:exported="false"
+            android:label="PayLater Invoice" />
+
+        <provider
+            android:name="androidx.startup.InitializationProvider"
+            android:authorities="com.mangopay.paylater.invoice.androidx-startup"
+            android:exported="false" >
+            <meta-data
+                android:name="androidx.emoji2.text.EmojiCompatInitializer"
+                android:value="androidx.startup" />
+            <meta-data
+                android:name="androidx.lifecycle.ProcessLifecycleInitializer"
+                android:value="androidx.startup" />
+        </provider>
+    </application>
+
+</manifest>

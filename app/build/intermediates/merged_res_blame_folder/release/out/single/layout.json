@@ -1,0 +1,22 @@
+[
+    {
+        "merged": "com.mangopay.paylater.invoice.app-mergeReleaseResources-33:/layout/activity_settings.xml",
+        "source": "com.mangopay.paylater.invoice.app-main-35:/layout/activity_settings.xml"
+    },
+    {
+        "merged": "com.mangopay.paylater.invoice.app-mergeReleaseResources-33:/layout/activity_invoice_details.xml",
+        "source": "com.mangopay.paylater.invoice.app-main-35:/layout/activity_invoice_details.xml"
+    },
+    {
+        "merged": "com.mangopay.paylater.invoice.app-mergeReleaseResources-33:/layout/activity_main.xml",
+        "source": "com.mangopay.paylater.invoice.app-main-35:/layout/activity_main.xml"
+    },
+    {
+        "merged": "com.mangopay.paylater.invoice.app-mergeReleaseResources-33:/layout/activity_paylater_tender.xml",
+        "source": "com.mangopay.paylater.invoice.app-main-35:/layout/activity_paylater_tender.xml"
+    },
+    {
+        "merged": "com.mangopay.paylater.invoice.app-mergeReleaseResources-33:/layout/activity_invoice_tender.xml",
+        "source": "com.mangopay.paylater.invoice.app-main-35:/layout/activity_invoice_tender.xml"
+    }
+]

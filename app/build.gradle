@@ -1,0 +1,105 @@
+plugins {
+    id 'com.android.application'
+    id 'org.jetbrains.kotlin.android'
+}
+
+android {
+    namespace 'com.mangopay.paylater.invoice'
+    compileSdk 34
+
+    defaultConfig {
+        applicationId "com.mangopay.paylater.invoice"
+        minSdk 17
+        targetSdk 29
+        versionCode 7
+        versionName "1.6"
+
+        // Enable multidex for older Android versions
+        multiDexEnabled true
+    }
+
+    buildTypes {
+        release {
+            minifyEnabled false
+            proguardFiles getDefaultProguardFile('proguard-android-optimize.txt'), 'proguard-rules.pro'
+            // Enable V1 signature scheme for Clover compatibility
+            signingConfig signingConfigs.debug
+        }
+        debug {
+            // Enable V1 signature scheme for Clover compatibility
+            signingConfig signingConfigs.debug
+        }
+    }
+
+    // Force V1 (JAR signing) for Clover compatibility
+    signingConfigs {
+        debug {
+            v1SigningEnabled true
+            v2SigningEnabled false
+        }
+    }
+
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_1_8
+        targetCompatibility JavaVersion.VERSION_1_8
+    }
+
+    kotlinOptions {
+        jvmTarget = '1.8'
+    }
+
+    buildFeatures {
+        viewBinding true
+    }
+
+    lintOptions {
+        // Disable targetSdk check - Clover requires targetSdk 29
+        disable 'ExpiredTargetSdkVersion'
+        abortOnError false
+    }
+
+    packagingOptions {
+        exclude 'META-INF/DEPENDENCIES'
+        exclude 'META-INF/LICENSE'
+        exclude 'META-INF/LICENSE.txt'
+        exclude 'META-INF/license.txt'
+        exclude 'META-INF/NOTICE'
+        exclude 'META-INF/NOTICE.txt'
+        exclude 'META-INF/notice.txt'
+        exclude 'META-INF/ASL2.0'
+    }
+}
+
+dependencies {
+    // AndroidX - Use versions compatible with compileSdk 29
+    implementation 'androidx.core:core-ktx:1.6.0'
+    implementation 'androidx.appcompat:appcompat:1.3.1'
+    implementation 'com.google.android.material:material:1.4.0'
+    implementation 'androidx.constraintlayout:constraintlayout:2.1.0'
+    implementation 'androidx.lifecycle:lifecycle-livedata-ktx:2.5.0'
+    implementation 'androidx.lifecycle:lifecycle-runtime-ktx:2.5.0'
+    implementation 'androidx.lifecycle:lifecycle-viewmodel-ktx:2.5.0'
+    implementation 'com.google.android.material:material:1.9.0'
+    // Multidex support for older Android versions
+    implementation 'androidx.multidex:multidex:2.0.1'
+
+    // Networking - Retrofit & OkHttp (compatible versions)
+    implementation 'com.squareup.retrofit2:retrofit:2.9.0'
+    implementation 'com.squareup.retrofit2:converter-gson:2.9.0'
+    implementation 'com.squareup.okhttp3:okhttp:4.9.3'
+    implementation 'com.squareup.okhttp3:logging-interceptor:4.9.3'
+
+    // JSON parsing
+    implementation 'com.google.code.gson:gson:2.8.9'
+
+    // Kotlin Coroutines
+    implementation 'org.jetbrains.kotlinx:kotlinx-coroutines-core:1.5.2'
+    implementation 'org.jetbrains.kotlinx:kotlinx-coroutines-android:1.5.2'
+
+    // Clover SDK - Official connector SDK
+    implementation 'com.clover.sdk:clover-android-sdk:latest.release'
+
+    // RecyclerView for lists
+    implementation 'androidx.recyclerview:recyclerview:1.2.1'
+    implementation 'androidx.cardview:cardview:1.0.0'
+}

@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+    package="com.mangopay.paylater.invoice">
+
+    <uses-permission android:name="android.permission.INTERNET" />
+    <uses-permission android:name="com.clover.permission.MERCHANT_R" />
+    <uses-permission android:name="com.clover.permission.ORDERS_R" />
+    <uses-permission android:name="com.clover.permission.ORDERS_W" />
+    <uses-permission android:name="com.clover.permission.CUSTOMERS_R" />
+    <uses-permission android:name="com.clover.permission.CUSTOMERS_W" />
+    <uses-permission android:name="com.clover.permission.PAYMENTS_R" />
+    <uses-permission android:name="com.clover.permission.PAYMENTS_W" />
+    <uses-permission android:name="com.clover.permission.INVENTORY_R" />
+    <uses-permission android:name="com.clover.permission.EMPLOYEES_R" />
+
+    <application
+        android:allowBackup="true"
+        android:icon="@mipmap/ic_launcher"
+        android:label="@string/app_name"
+        android:supportsRtl="true"
+        android:theme="@style/Theme.AppCompat.Light.DarkActionBar">
+
+        <activity
+            android:name=".InvoiceTenderActivity"
+            android:exported="true"
+            android:label="@string/app_name">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity>
+
+        <activity
+            android:name=".PayLaterTenderActivity"
+            android:exported="false"
+            android:label="PayLater Invoice" />
+
+    </application>
+
+</manifest>

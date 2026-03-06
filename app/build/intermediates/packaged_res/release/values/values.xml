@@ -1,0 +1,70 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string-array name="reminder_frequencies">
+        <item>Daily</item>
+        <item>Weekly</item>
+        <item>Biweekly</item>
+        <item>Monthly</item>
+    </string-array>
+    <color name="black">#FF000000</color>
+    <color name="mangopay_blue">#1E88C7</color>
+    <color name="mangopay_dark_blue">#2B5A9E</color>
+    <color name="mangopay_light_blue">#33A9DC</color>
+    <color name="white">#FFFFFFFF</color>
+    <string name="activity_title_create_invoice">Create Invoice</string>
+    <string name="app_name">PayLater Invoice</string>
+    <string name="button_back">Back</string>
+    <string name="button_cancel">Cancel</string>
+    <string name="button_close">Close</string>
+    <string name="button_confirm">Confirm</string>
+    <string name="button_refresh">Refresh</string>
+    <string name="button_save">Save</string>
+    <string name="button_select_due_date">Select Date</string>
+    <string name="button_send_invoice">Send Invoice</string>
+    <string name="dialog_message_send_invoice">Send invoice to %1$s?</string>
+    <string name="dialog_title_confirm">Confirm</string>
+    <string name="error_clover_not_available">Clover not available on this device</string>
+    <string name="error_create_invoice">Failed to create invoice</string>
+    <string name="error_employee_not_found">Unable to retrieve employee information</string>
+    <string name="error_invalid_date">Invalid due date</string>
+    <string name="error_invalid_email">Invalid email address</string>
+    <string name="error_invalid_phone">Invalid phone number</string>
+    <string name="error_merchant_not_found">Unable to retrieve merchant information</string>
+    <string name="error_missing_fields">Please fill in all required fields</string>
+    <string name="error_network">Network error. Please try again.</string>
+    <string name="error_order_not_found">Unable to retrieve order information</string>
+    <string name="hint_customer_email">Customer Email</string>
+    <string name="hint_customer_name">Customer Name</string>
+    <string name="hint_customer_phone">Customer Phone</string>
+    <string name="hint_notes">Add notes or instructions...</string>
+    <string name="label_additional_notes">Additional Notes</string>
+    <string name="label_customer_information">Customer Information</string>
+    <string name="label_due_date">Due Date</string>
+    <string name="label_employee_info">Created by:</string>
+    <string name="label_no_invoices">No invoices available</string>
+    <string name="label_optional">Optional</string>
+    <string name="label_payment_terms">Payment Terms</string>
+    <string name="label_reminder_frequency">Reminder Frequency</string>
+    <string name="label_required">Required</string>
+    <string name="language_english">English</string>
+    <string name="language_french">Français</string>
+    <string name="loading_creating_invoice">Creating invoice...</string>
+    <string name="loading_employee_info">Loading employee information...</string>
+    <string name="loading_sending">Sending...</string>
+    <string name="reminder_biweekly">Biweekly</string>
+    <string name="reminder_daily">Daily</string>
+    <string name="reminder_monthly">Monthly</string>
+    <string name="reminder_weekly">Weekly</string>
+    <string name="settings_email_api_key">Email API Key</string>
+    <string name="settings_language">Language</string>
+    <string name="settings_sms_api_key">SMS API Key</string>
+    <string name="settings_title">Settings</string>
+    <string name="success_invoice_created">Invoice created successfully!</string>
+    <string name="success_invoice_sent">Payment link sent to customer</string>
+    <string name="title_invoice_list">Invoice List</string>
+    <style name="Theme.PayLaterInvoice" parent="Theme.MaterialComponents.DayNight.DarkActionBar">
+        <item name="colorPrimary">@color/mangopay_blue</item>
+        <item name="colorPrimaryDark">@color/mangopay_dark_blue</item>
+        <item name="colorAccent">@color/mangopay_light_blue</item>
+    </style>
+</resources>

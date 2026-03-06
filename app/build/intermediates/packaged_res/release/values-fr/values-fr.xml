@@ -1,0 +1,60 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string-array name="reminder_frequencies">
+        <item>Quotidien</item>
+        <item>Hebdomadaire</item>
+        <item>Bihebdomadaire</item>
+        <item>Mensuel</item>
+    </string-array>
+    <string name="activity_title_create_invoice">Créer une Facture</string>
+    <string name="app_name">Facture PayLater</string>
+    <string name="button_back">Retour</string>
+    <string name="button_cancel">Annuler</string>
+    <string name="button_close">Fermer</string>
+    <string name="button_confirm">Confirmer</string>
+    <string name="button_refresh">Actualiser</string>
+    <string name="button_save">Sauvegarder</string>
+    <string name="button_select_due_date">Sélectionner la Date</string>
+    <string name="button_send_invoice">Envoyer la Facture</string>
+    <string name="dialog_message_send_invoice">Envoyer la facture à %1$s?</string>
+    <string name="dialog_title_confirm">Confirmer</string>
+    <string name="error_clover_not_available">Clover non disponible sur cet appareil</string>
+    <string name="error_create_invoice">Échec de la création de la facture</string>
+    <string name="error_employee_not_found">Impossible de récupérer les informations de l\'employé</string>
+    <string name="error_invalid_date">Date d\'échéance invalide</string>
+    <string name="error_invalid_email">Adresse email invalide</string>
+    <string name="error_invalid_phone">Numéro de téléphone invalide</string>
+    <string name="error_merchant_not_found">Impossible de récupérer les informations du commerçant</string>
+    <string name="error_missing_fields">Veuillez remplir tous les champs obligatoires</string>
+    <string name="error_network">Erreur réseau. Veuillez réessayer.</string>
+    <string name="error_order_not_found">Impossible de récupérer les informations de la commande</string>
+    <string name="hint_customer_email">Email du client</string>
+    <string name="hint_customer_name">Nom du client</string>
+    <string name="hint_customer_phone">Téléphone du client</string>
+    <string name="hint_notes">Ajouter des notes ou instructions...</string>
+    <string name="label_additional_notes">Notes Additionnelles</string>
+    <string name="label_customer_information">Informations Client</string>
+    <string name="label_due_date">Date d\'échéance</string>
+    <string name="label_employee_info">Créé par :</string>
+    <string name="label_no_invoices">Aucune facture disponible</string>
+    <string name="label_optional">Optionnel</string>
+    <string name="label_payment_terms">Conditions de Paiement</string>
+    <string name="label_reminder_frequency">Fréquence des Rappels</string>
+    <string name="label_required">Obligatoire</string>
+    <string name="language_english">English</string>
+    <string name="language_french">Français</string>
+    <string name="loading_creating_invoice">Création de la facture...</string>
+    <string name="loading_employee_info">Chargement des informations de l\'employé...</string>
+    <string name="loading_sending">Envoi...</string>
+    <string name="reminder_biweekly">Bihebdomadaire</string>
+    <string name="reminder_daily">Quotidien</string>
+    <string name="reminder_monthly">Mensuel</string>
+    <string name="reminder_weekly">Hebdomadaire</string>
+    <string name="settings_email_api_key">Clé API Email</string>
+    <string name="settings_language">Langue</string>
+    <string name="settings_sms_api_key">Clé API SMS</string>
+    <string name="settings_title">Paramètres</string>
+    <string name="success_invoice_created">Facture créée avec succès!</string>
+    <string name="success_invoice_sent">Lien de paiement envoyé au client</string>
+    <string name="title_invoice_list">Liste des Factures</string>
+</resources>
