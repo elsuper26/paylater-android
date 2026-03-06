@@ -12,6 +12,10 @@ import com.mangopay.paylater.invoice.network.InvoiceResponse
 import com.mangopay.paylater.invoice.utils.CloverHelper
 import com.mangopay.paylater.invoice.utils.EmployeeInfo
 import retrofit2.Call
+import androidx.lifecycle.lifecycleScope
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.launch
+import kotlinx.coroutines.withContext
 import retrofit2.Callback
 import retrofit2.Response
 import java.text.SimpleDateFormat
@@ -53,6 +57,11 @@ class InvoiceTenderActivity : AppCompatActivity() {
         apiService = ApiService.create()
         cloverHelper = CloverHelper(this)
 
+        // Initialize views first so UI is ready
+        initializeViews()
+        setupListeners()
+        setupReminderFrequencySpinner()
+
         // Check if Clover is available
         if (!cloverHelper.isCloverAvailable()) {
             Toast.makeText(this, R.string.error_clover_not_available, Toast.LENGTH_LONG).show()
@@ -60,33 +69,44 @@ class InvoiceTenderActivity : AppCompatActivity() {
             return
         }
 
-        // Get merchant and order info
-        merchantId = cloverHelper.getMerchantId()
-        orderId = intent.getStringExtra("ORDER_ID") ?: cloverHelper.getCurrentOrder()?.id
-
-        if (merchantId == null) {
-            Toast.makeText(this, R.string.error_merchant_not_found, Toast.LENGTH_LONG).show()
-            finish()
-            return
-        }
-
-        if (orderId == null) {
-            Toast.makeText(this, R.string.error_order_not_found, Toast.LENGTH_LONG).show()
-            finish()
-            return
-        }
-
-        // Initialize views
-        initializeViews()
-
-        // Setup listeners
-        setupListeners()
-
-        // Load employee info
+        // Load employee info (this is a local call, safe on main thread)
         loadEmployeeInfo()
 
-        // Setup reminder frequency spinner
-        setupReminderFrequencySpinner()
+        // Get merchant and order info on background thread (FIXES CRASH)
+        lifecycleScope.launch {
+            merchantId = withContext(Dispatchers.IO) {
+                cloverHelper.getMerchantId()
+            }
+            orderId = intent.getStringExtra("ORDER_ID") ?: withContext(Dispatchers.IO) {
+                cloverHelper.getCurrentOrder()?.id
+            }
+
+            if (merchantId == null) {
+                Toast.makeText(
+                    this@InvoiceTenderActivity,
+                    R.string.error_merchant_not_found,
+                    Toast.LENGTH_LONG
+                ).show()
+                finish()
+                return@launch
+            }
+
+            if (orderId == null) {
+                Toast.makeText(
+                    this@InvoiceTenderActivity,
+                    R.string.error_order_not_found,
+                    Toast.LENGTH_LONG
+                ).show()
+                finish()
+                return@launch
+            }
+
+            // Merchant and order loaded successfully — enable the send button
+            btnSendInvoice.isEnabled = true
+        }
+
+        // Disable send button until merchant/order info is loaded
+        btnSendInvoice.isEnabled = false
     }
 
     private fun initializeViews() {

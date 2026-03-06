@@ -34,12 +34,17 @@ class CloverHelper(private val context: Context) {
 
     init {
         try {
-            val account = CloverAccount.getAccount(context )
+            val account = CloverAccount.getAccount(context)
 
             if (account != null) {
                 merchantConnector = MerchantConnector(context, account, null)
+                merchantConnector?.connect()
+
                 employeeConnector = EmployeeConnector(context, account, null)
+                employeeConnector?.connect()
+
                 orderConnector = OrderConnector(context, account, null)
+                orderConnector?.connect()
             }
         } catch (e: Exception) {
             e.printStackTrace()
